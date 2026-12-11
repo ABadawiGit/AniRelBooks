@@ -246,6 +246,9 @@ button,input{font:inherit;color:inherit}
 .rbtn{all:unset;cursor:pointer;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);border-radius:99px;font:600 14px var(--ui);color:var(--soft);padding:0 12px;box-sizing:border-box;transition:.25s}
 .rbtn:hover{color:var(--ink);border-color:var(--accent)}
 .rbtn.on{background:var(--metal);color:#0B0E16;border-color:transparent}
+.pgsel{min-height:44px;max-width:150px;padding:0 10px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:600 14px var(--ui);cursor:pointer}
+.edseg button{min-width:58px}
+@media(max-width:900px){.mseg{display:none}.rbar .t{min-width:0;flex-basis:100%;order:-1}}
 .prog{position:absolute;bottom:-1px;right:0;height:3px;background:linear-gradient(90deg,var(--baby),var(--accent),var(--lapis));width:0;transition:width .3s}
 .pages{display:flex;flex-direction:column;align-items:center;gap:22px;padding:26px max(3vw,14px) 140px;overflow-x:auto}
 .pg{width:calc(min(100%,760px) * var(--z,1));flex-shrink:0;aspect-ratio:944/1340;position:relative;border-radius:3px;background:var(--bg2);box-shadow:0 24px 50px -22px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.12);overflow:hidden}
@@ -427,7 +430,13 @@ const $=id=>document.getElementById(id),view=$('view'),app=$('app'),root=documen
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const norm=s=>s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآء]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const cnt=b=>b.pages-b.off-2;
-const secLink=(b,t)=>t.ch&&b.text?`${b.id}-c${t.ch}`:`${b.id}-p${t.p+b.off}`,startOf=b=>secLink(b,b.toc[0]);
+const barH=()=>{const r=document.querySelector('.rbar');return (r?r.offsetHeight:60)+12};
+const ED=()=>store.get('ed')==='pdf'?'pdf':'lib';
+const chOfPage=(b,p)=>{let c=null;for(const t of b.toc)if(t.ch&&p>=t.p)c=t.ch;return c};
+const pageLink=(b,n,ed=ED())=>{const p=n-b.off;if(ed==='lib'&&b.text&&p>=1&&p<=cnt(b)){const c=chOfPage(b,p);if(c)return `${b.id}-c${c}-${p}`}return `${b.id}-p${n}`};
+const secLink=(b,t)=>ED()==='lib'&&t.ch&&b.text?`${b.id}-c${t.ch}`:`${b.id}-p${t.p+b.off}`,startOf=b=>secLink(b,b.toc[0]);
+const edSeg=b=>b.text?`<div class="seg edseg" role="group" aria-label="النسخة"><button data-ed="lib" data-b="${b.id}" class="${ED()==='lib'?'on':''}" title="نسخة المكتبة: نص ورسومات متحركة">المكتبة</button><button data-ed="pdf" data-b="${b.id}" class="${ED()==='pdf'?'on':''}" title="نسخة PDF: صفحات الكتاب">PDF</button></div>`:'';
+const pgSel=(b,n)=>`<select class="pgsel" id="pgS" aria-label="اذهب لصفحة">${Array.from({length:b.pages},(_,i)=>i+1).map(k=>`<option value="${k}"${k===n?' selected':''}>${pageLabel(b,k)}</option>`).join('')}</select>`;
 const progOf=b=>+store.get('prog-'+b.id)||0, pct=b=>Math.round(progOf(b)/b.pages*100);
 const secOf=(b,n)=>{let s=null;for(const t of b.toc)if(n>=t.p+b.off)s=t;return s};
 const pageLabel=(b,n)=>n===1?'الغلاف':n===2?'صفحة العنوان':n===3?'المحتويات':n===b.pages-1?'الخاتمة':n===b.pages?'عن الكتيّب':'صفحة '+ar(n-b.off);
@@ -440,7 +449,7 @@ let state={filter:'all',layout:store.get('layout')||'shelf',q:''};
 function nav(bid,n){
  const groups=Object.keys(SERIES).filter(s=>BOOKS.some(b=>b.series===s));
  $('nav').innerHTML=groups.map(s=>`<div class="ghead">${SERIES[s]}</div>`+BOOKS.filter(b=>b.series===s).map(b=>`<button class="bk${b.id===bid?' on':''}" data-go="${b.id}" style="--c:${b.c}"><i></i><span><b>${b.title}</b><small>${b.sub}</small></span></button>`+
-  (b.id===bid?b.toc.map(t=>{const on=n&&secOf(b,n)===t;return `<button class="ch${on?' on':''}" data-go="${secLink(b,t)}">${t.n}<em>ص ${ar(t.p)}</em></button>`}).join('')+`<button class="ch" data-go="${b.id}-p1">عرض الصفحات الأصلية<em>${ar(cnt(b))}</em></button>`:'')).join('')).join('');
+  (b.id===bid?b.toc.map(t=>{const on=n&&secOf(b,n)===t;return `<button class="ch${on?' on':''}" data-go="${secLink(b,t)}">${t.n}<em>ص ${ar(t.p)}</em></button>`}).join(''):'')).join('')).join('');
 }
 
 /* ===== home ===== */
@@ -452,7 +461,7 @@ function home(){
  view.innerHTML=`<section class="hero">${EMB}<h2>كتب تُقرأ بالقلب قبل العين</h2><p>محاضرات ومجالس تدبرية في قصص القرآن</p>
  <div class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث في المكتبة: كتاب، محاضرة، موضوع…" value="${state.q}" aria-label="بحث"></div>
  <div class="stats"><span><b>${ar(BOOKS.length)}</b>كتب</span><span><b>${ar(nS)}</b>سلاسل</span><span><b>${ar(totalP)}</b>صفحة</span></div></section>
- <div class="wrap">${last&&(lp||lh)?`<div class="cont" data-go="${lh||last.id+'-p'+lp}"><img src="${thumb(last,lp||4)}" alt=""><div class="tx"><small>كمّل القراءة</small><b>${last.title}</b><span>${store.get('ll-'+last.id)||pageLabel(last,lp)}</span><div class="bar"><i style="width:${pct(last)}%"></i></div></div><span class="silver" style="pointer-events:none">كمّل</span></div>`:''}
+ <div class="wrap">${last&&lp?`<div class="cont" data-go="${pageLink(last,lp)}"><img src="${thumb(last,lp||4)}" alt=""><div class="tx"><small>كمّل القراءة</small><b>${last.title}</b><span>${store.get('ll-'+last.id)||pageLabel(last,lp)}</span><div class="bar"><i style="width:${pct(last)}%"></i></div></div><span class="silver" style="pointer-events:none">كمّل</span></div>`:''}
  <div class="tools"><div class="chips" id="chips">${[['all','الكل'],...Object.entries(SERIES)].map(([k,v])=>`<button class="chip${state.filter===k?' on':''}" data-f="${k}">${v}</button>`).join('')}</div>
  <div class="seg" role="group" aria-label="طريقة العرض"><button data-l="shelf" class="${state.layout==='shelf'?'on':''}">رفوف</button><button data-l="list" class="${state.layout==='list'?'on':''}">قائمة</button></div></div>
  <div id="lib"></div></div><div class="foot">مكتبة التدبر</div>`;
@@ -476,13 +485,13 @@ function book(b){
  const lp=progOf(b);
  view.innerHTML=`<div class="wrap"><section class="bhead">${coverHTML(b)}<div><div class="series">${SERIES[b.series]}</div><h2>${b.title}</h2><h3>${b.sub}</h3>${b.meta?`<p><b>${b.meta}</b>${b.meta2?' · '+b.meta2:''}</p>`:''}${b.about.map(p=>`<p>${p}</p>`).join('')}
  <div class="facts"><span>${ar(cnt(b))} صفحة</span><span>${ar(b.toc.length)} أقسام</span>${lp?`<span>وصلت ${pageLabel(b,lp)}</span>`:''}</div>
- <div class="acts">${(()=>{const lh=store.get('lh-'+b.id);return lh?`<button class="silver" data-go="${lh}">كمّل القراءة<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ghost" data-go="${startOf(b)}">من الأول</button>`:`<button class="silver" data-go="${startOf(b)}">ابدأ القراءة<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>`})()}<button class="ghost" data-go="${b.id}-p${lp||1}" title="قراءة الكتاب بشكل صفحاته الأصلية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>عرض الصفحات</button></div></div></section>
+ <div class="acts">${(()=>{const lh=lp?pageLink(b,lp):null;return lh?`<button class="silver" data-go="${lh}">كمّل القراءة<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ghost" data-go="${startOf(b)}">من الأول</button>`:`<button class="silver" data-go="${startOf(b)}">ابدأ القراءة<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>`})()}${edSeg(b)}</div></div></section>
  <h4 class="secT">محتويات الكتيّب</h4>${b.toc.map((t,i)=>`<button class="lec" data-go="${secLink(b,t)}"><span class="n">${ar(i+1)}</span><span><b>${t.n}</b><span class="t">${t.t}</span></span><em>الصفحة: ${ar(t.p)}</em></button>`).join('')}
  ${b.id==='adam'?`<div class="adm-only">${showcase()}</div>`:''}
  <h4 class="secT">كل الصفحات</h4><div class="thumbs">${thumbs(b,lp)}</div></div>`;
  if(b.id==='adam')bindScenes();
 }
-const thumbs=(b,cur)=>Array.from({length:b.pages},(_,i)=>i+1).map(n=>`<button class="th${n===cur?' cur':''}" data-go="${b.id}-p${n}"><img loading="lazy" src="${thumb(b,n)}" alt="${pageLabel(b,n)}">${pageLabel(b,n)}</button>`).join('');
+const thumbs=(b,cur)=>Array.from({length:b.pages},(_,i)=>i+1).map(n=>`<button class="th${n===cur?' cur':''}" data-go="${pageLink(b,n)}"><img loading="lazy" src="${thumb(b,n)}" alt="${pageLabel(b,n)}">${pageLabel(b,n)}</button>`).join('');
 const showcase=()=>`<h4 class="secT">للمراجعة: رسومات المحاضرة الثالثة</h4><p class="lead">تظهر لك أنت بس (وضع المالك). هتتحط جوّه المحاضرة الثالثة في مكانها.</p><div class="panels">
  <div class="panel"><h5>مراحل خلق آدم عليه السلام</h5><div class="clay"><div><span class="blob"></span>طين لازب</div><div><span class="blob"></span>حمأ مسنون</div><div><span class="blob"></span>صلصال</div><div><span class="blob"></span>صلصال كالفخار</div></div><div class="sweep"></div><p class="note">من المحاضرة الثالثة</p></div>
  <div class="panel"><h5>مشاهد قصة آدم الستة الكبرى</h5><div class="scenes" id="scenes">${SCENES.map((s,i)=>`<button class="sc${i?'':' on'}" data-i="${i}"><i>${ar(i+1)}</i><span>${s}</span></button>`).join('')}</div><div class="scbig" id="scbig">${SCENES[0]}</div><p class="note">اضغط على أي مشهد · بيلفّ لوحده كل ٤ ثواني</p></div></div>`;
@@ -494,17 +503,18 @@ function bindScenes(){let i=0;const set=n=>{i=n;document.querySelectorAll('.sc')
 /* ===== page reader ===== */
 let R=null,io=null;
 function reader(b,n){
- const mode=store.get('mode')||'scroll',z=+store.get('zoom')||1;
+ const mob=matchMedia('(max-width:900px)').matches,mode=mob?'scroll':(store.get('mode')||'scroll'),z=+store.get('zoom')||1;
  R={b,n,mode};root.style.setProperty('--z',z);
  view.innerHTML=`<div class="rbar"><button class="rbtn" data-go="${b.id}" aria-label="صفحة الكتاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
  <div class="t"><b>${b.title}</b><small id="where"></small></div>
- <div class="seg" role="group" aria-label="وضع القراءة"><button data-m="scroll" class="${mode==='scroll'?'on':''}">تمرير</button><button data-m="book" class="${mode==='book'?'on':''}">كتاب</button></div>
+  ${edSeg(b)}${pgSel(b,n)}<div class="seg mseg" role="group" aria-label="وضع القراءة"><button data-m="scroll" class="${mode==='scroll'?'on':''}">تمرير</button><button data-m="book" class="${mode==='book'?'on':''}">كتاب</button></div>
  <button class="rbtn" id="zo" aria-label="تصغير">−</button><span id="zv" class="hide-s" style="font:600 13px var(--ui);color:var(--mute);min-width:40px;text-align:center"></span><button class="rbtn" id="zi" aria-label="تكبير">+</button>
  <button class="rbtn" id="nightB" aria-label="ورق ليلي" title="ورق ليلي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="hide-s">ورق ليلي</span></button>
  <button class="rbtn" id="gridB" aria-label="كل الصفحات"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="7"/><rect x="14" y="4" width="6" height="7"/><rect x="4" y="14" width="6" height="7"/><rect x="14" y="14" width="6" height="7"/></svg></button>
  <span class="prog" id="prog"></span></div><div id="stage"></div>
  <div class="pager"><span id="pgL"></span><input type="range" id="pgR" min="1" max="${b.pages}" value="${n}" aria-label="الصفحة"><span>${ar(cnt(b))}</span></div>`;
- document.querySelector('.rbar .seg').onclick=e=>{const m=e.target.closest('button');if(m){R.mode=m.dataset.m;store.set('mode',R.mode);document.querySelectorAll('.rbar .seg button').forEach(x=>x.classList.toggle('on',x===m));build()}};
+ $('pgS').onchange=e=>go(+e.target.value,true);
+ document.querySelector('.rbar .mseg').onclick=e=>{const m=e.target.closest('button');if(m){R.mode=m.dataset.m;store.set('mode',R.mode);document.querySelectorAll('.rbar .seg button').forEach(x=>x.classList.toggle('on',x===m));build()}};
  $('zi').onclick=()=>zoom(.15);$('zo').onclick=()=>zoom(-.15);
  $('nightB').onclick=()=>{if(!root.classList.contains('dark'))setTheme('dark',true);const on=!root.classList.contains('night')||!root.classList.contains('dark');root.classList.toggle('night',on);store.set('night',on?'1':'0');syncNight()};
  $('gridB').onclick=()=>openDrawer(b);
@@ -543,11 +553,11 @@ function draw(dir){
 function step(d){const {b}=R;if(R.mode==='scroll'){go(Math.max(1,Math.min(b.pages,R.n+d)),false);return}
  const t=two();let n=R.n;if(t){const s=spreadStart(n);n=d>0?(s===1?2:s+2):(s<=2?1:s-2)}else n+=d;
  if(n<1||n>b.pages)return;R.n=n;draw(d)}
-function go(n,instant){R.n=n;if(R.mode==='scroll'){const el=$('pg'+n);if(el){const y=el.getBoundingClientRect().top+scrollY-76;scrollTo({top:y,behavior:instant?'auto':'smooth'})}mark(n)}else draw(n>R.n?1:-1)}
+function go(n,instant){R.n=n;if(R.mode==='scroll'){const el=$('pg'+n);if(el){const y=el.getBoundingClientRect().top+scrollY-barH();scrollTo({top:y,behavior:instant?'auto':'smooth'})}mark(n)}else draw(n>R.n?1:-1)}
 function mark(n){
- const {b}=R;R.n=n;const sec=secOf(b,n);store.set('prog-'+b.id,n);store.set('last',b.id);store.set('lh-'+b.id,b.id+'-p'+n);store.set('ll-'+b.id,pageLabel(b,n)+(sec?' · '+sec.n:''));
+ const {b}=R;R.n=n;const sec=secOf(b,n);store.set('prog-'+b.id,n);store.set('last',b.id);store.set('ll-'+b.id,pageLabel(b,n)+(sec?' · '+sec.n:''));
  $('where').textContent=pageLabel(b,n)+(n>b.off&&n<b.pages-1?' من '+ar(cnt(b)):'')+(sec?' · '+sec.n:'');
- $('pgL').textContent=pageLabel(b,n).replace('صفحة ','');$('pgR').value=n;$('prog').style.width=(n/b.pages*100)+'%';
+ $('pgL').textContent=pageLabel(b,n).replace('صفحة ','');$('pgR').value=n;if($('pgS'))$('pgS').value=n;$('prog').style.width=(n/b.pages*100)+'%';
  history.replaceState(null,'','#'+b.id+'-p'+n);
  document.querySelectorAll('.ch[data-go]').forEach(c=>{const m=c.dataset.go.match(/-p(\d+)$/);c.classList.toggle('on',!!m&&sec&&+m[1]===sec.p+b.off)});
 }
@@ -671,7 +681,7 @@ async function textReader(b,c,pgTo){
  const t=b.toc.find(x=>x.ch===c)||b.toc[0];
  view.innerHTML=`<div class="rbar"><button class="rbtn" data-go="${b.id}" aria-label="صفحة الكتاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><div class="t"><b>${b.title}</b><small id="where">${t.n}</small></div>
  <button class="rbtn on" id="aa" aria-expanded="false" aria-label="الخط والحجم"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>الخط</button>
- <button class="rbtn" data-go="${b.id}-p${t.p+b.off}" title="نفس الجزء بشكل صفحات الكتاب"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="hide-s">الصفحات</span></button>
+ ${edSeg(b)}${pgSel(b,(pgTo||t.p)+b.off)}
  <div class="sets" id="sets"><h6>نوع الخط</h6><div class="fonts">${FONTS.map(f=>`<button class="fbtn" data-f="${f.id}"><span style="font-family:${f.f}">${f.name}</span><small>${f.tag?`<b>${f.tag}</b>`:''}${f.note}</small></button>`).join('')}</div><h6>حجم الخط</h6><div class="range"><span>أ</span><input type="range" id="fsR" min="18" max="36" step="1" aria-label="حجم الخط"><span id="fsVal"></span></div></div>
  <span class="prog" id="prog"></span></div><article class="book-text" id="bt"><div class="empty">جاري فتح الكتاب…</div></article>`;
  const sets=$('sets');$('aa').onclick=e=>{e.stopPropagation();const on=sets.classList.toggle('on');$('aa').setAttribute('aria-expanded',on)};
@@ -693,12 +703,13 @@ async function textReader(b,c,pgTo){
  $('bt').innerHTML=h;if($('scenes'))bindScenes();
  document.querySelectorAll('#bt .vs').forEach(v=>{if(+v.dataset.n<4)return;for(let j=0;j<1;j++){const s=document.createElement('b');s.className='spk';s.style.right=(8+Math.random()*80)+'%';s.style.top=(-30+Math.random()*60)+'%';s.style.animationDelay=(Math.random()*3.2).toFixed(2)+'s';v.appendChild(s)}});
  const marks=[...document.querySelectorAll('#bt [id^=pg]')];
+ $('pgS').onchange=e=>{const n=+e.target.value,lk=pageLink(b,n,'lib'),mm=lk.match(/-c(\d+)-(\d+)$/);if(mm&&+mm[1]===c){const el=$('pg'+mm[2]);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-barH(),behavior:'smooth'})}else location.hash=lk};
  const onS=()=>{const hh=document.documentElement,pr=$('prog');if(!pr||!$('bt'))return removeEventListener('scroll',onS);pr.style.width=Math.min(100,hh.scrollTop/Math.max(1,hh.scrollHeight-hh.clientHeight)*100)+'%';
-  let cur=marks[0];for(const m of marks)if(m.getBoundingClientRect().top<160)cur=m;const pn=+cur.id.slice(2);
-  store.set('last',b.id);store.set('lh-'+b.id,`${b.id}-c${c}-${pn}`);store.set('ll-'+b.id,`${ch.title} · صفحة ${ar(pn)}`);store.set('prog-'+b.id,pn+b.off);
+  let cur=marks[0];for(const m of marks)if(m.getBoundingClientRect().top<barH()+80)cur=m;const pn=+cur.id.slice(2);
+  store.set('last',b.id);if($('pgS'))$('pgS').value=pn+b.off;store.set('ll-'+b.id,`${ch.title} · صفحة ${ar(pn)}`);store.set('prog-'+b.id,pn+b.off);
   $('where').textContent=`${ch.title} · صفحة ${ar(pn)}`};
  addEventListener('scroll',onS,{passive:true});
- if(pgTo){const el=$('pg'+pgTo);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-90)}else scrollTo(0,0);
+ if(pgTo){const el=$('pg'+pgTo);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-barH())}else scrollTo(0,0);
  onS();
 }
 
@@ -712,6 +723,7 @@ function route(){
   app.classList.remove('open');if(!(b&&(m[3]||m[4])))scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
+ const ed=e.target.closest('[data-ed]');if(ed){e.preventDefault();e.stopPropagation();if(ed.dataset.ed===ED())return;store.set('ed',ed.dataset.ed);const b=BOOKS.find(x=>x.id===ed.dataset.b);const inReader=!!$('pgS');if(inReader){const n=R&&R.b===b?R.n:(progOf(b)||b.off+1);location.hash=pageLink(b,n,ed.dataset.ed)}else route();return}
  const p=e.target.closest('[data-pages]');if(p){const b=BOOKS.find(x=>x.id===p.dataset.pages);openDrawer(b);app.classList.remove('open');return}
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();$('drawer').classList.remove('on');const h=g.dataset.go;if(location.hash.slice(1)===h)route();else location.hash=h}});
 $('homeBtn').onclick=()=>{location.hash='home'};$('homeBtn').onkeydown=e=>{if(e.key==='Enter')location.hash='home'};
