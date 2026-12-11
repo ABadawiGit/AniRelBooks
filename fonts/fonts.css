@@ -1,0 +1,352 @@
+/* markazi-text-arabic-400-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(markazi-text-arabic-400-normal.woff2) format('woff2');
+}
+/* markazi-text-latin-400-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(markazi-text-latin-400-normal.woff2) format('woff2');
+}
+/* markazi-text-arabic-500-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(markazi-text-arabic-500-normal.woff2) format('woff2');
+}
+/* markazi-text-latin-500-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(markazi-text-latin-500-normal.woff2) format('woff2');
+}
+/* markazi-text-arabic-600-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(markazi-text-arabic-600-normal.woff2) format('woff2');
+}
+/* markazi-text-latin-600-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(markazi-text-latin-600-normal.woff2) format('woff2');
+}
+/* markazi-text-arabic-700-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(markazi-text-arabic-700-normal.woff2) format('woff2');
+}
+/* markazi-text-latin-700-normal */
+@font-face {
+  font-family: 'Markazi Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(markazi-text-latin-700-normal.woff2) format('woff2');
+}
+/* amiri-arabic-400-normal */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(amiri-arabic-400-normal.woff2) format('woff2');
+}
+/* amiri-latin-400-normal */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(amiri-latin-400-normal.woff2) format('woff2');
+}
+/* amiri-arabic-700-normal */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(amiri-arabic-700-normal.woff2) format('woff2');
+}
+/* amiri-latin-700-normal */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(amiri-latin-700-normal.woff2) format('woff2');
+}
+/* scheherazade-new-arabic-400-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(scheherazade-new-arabic-400-normal.woff2) format('woff2');
+}
+/* scheherazade-new-latin-400-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(scheherazade-new-latin-400-normal.woff2) format('woff2');
+}
+/* scheherazade-new-arabic-500-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(scheherazade-new-arabic-500-normal.woff2) format('woff2');
+}
+/* scheherazade-new-latin-500-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(scheherazade-new-latin-500-normal.woff2) format('woff2');
+}
+/* scheherazade-new-arabic-600-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(scheherazade-new-arabic-600-normal.woff2) format('woff2');
+}
+/* scheherazade-new-latin-600-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(scheherazade-new-latin-600-normal.woff2) format('woff2');
+}
+/* scheherazade-new-arabic-700-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(scheherazade-new-arabic-700-normal.woff2) format('woff2');
+}
+/* scheherazade-new-latin-700-normal */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(scheherazade-new-latin-700-normal.woff2) format('woff2');
+}
+/* almarai-arabic-400-normal */
+@font-face {
+  font-family: 'Almarai';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(almarai-arabic-400-normal.woff2) format('woff2');
+}
+/* almarai-latin-400-normal */
+@font-face {
+  font-family: 'Almarai';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(almarai-latin-400-normal.woff2) format('woff2');
+}
+/* almarai-arabic-700-normal */
+@font-face {
+  font-family: 'Almarai';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(almarai-arabic-700-normal.woff2) format('woff2');
+}
+/* almarai-latin-700-normal */
+@font-face {
+  font-family: 'Almarai';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(almarai-latin-700-normal.woff2) format('woff2');
+}
+/* readex-pro-arabic-400-normal */
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(readex-pro-arabic-400-normal.woff2) format('woff2');
+}
+/* readex-pro-latin-400-normal */
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(readex-pro-latin-400-normal.woff2) format('woff2');
+}
+/* readex-pro-arabic-600-normal */
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(readex-pro-arabic-600-normal.woff2) format('woff2');
+}
+/* readex-pro-latin-600-normal */
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(readex-pro-latin-600-normal.woff2) format('woff2');
+}
+/* aref-ruqaa-arabic-400-normal */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(aref-ruqaa-arabic-400-normal.woff2) format('woff2');
+}
+/* aref-ruqaa-latin-400-normal */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(aref-ruqaa-latin-400-normal.woff2) format('woff2');
+}
+/* aref-ruqaa-arabic-700-normal */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(aref-ruqaa-arabic-700-normal.woff2) format('woff2');
+}
+/* aref-ruqaa-latin-700-normal */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(aref-ruqaa-latin-700-normal.woff2) format('woff2');
+}
+/* el-messiri-arabic-400-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(el-messiri-arabic-400-normal.woff2) format('woff2');
+}
+/* el-messiri-latin-400-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(el-messiri-latin-400-normal.woff2) format('woff2');
+}
+/* el-messiri-arabic-600-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(el-messiri-arabic-600-normal.woff2) format('woff2');
+}
+/* el-messiri-latin-600-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(el-messiri-latin-600-normal.woff2) format('woff2');
+}
+/* el-messiri-arabic-700-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(el-messiri-arabic-700-normal.woff2) format('woff2');
+}
+/* el-messiri-latin-700-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(el-messiri-latin-700-normal.woff2) format('woff2');
+}
+/* ibm-plex-sans-arabic-arabic-400-normal */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');
+}
+/* ibm-plex-sans-arabic-latin-400-normal */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');
+}
+/* ibm-plex-sans-arabic-arabic-500-normal */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');
+}
+/* ibm-plex-sans-arabic-latin-500-normal */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2');
+}
+/* ibm-plex-sans-arabic-arabic-600-normal */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');
+}
+/* ibm-plex-sans-arabic-latin-600-normal */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');
+}
