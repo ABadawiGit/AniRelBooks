@@ -29,7 +29,7 @@ for raw in open(bd+'/text.src',encoding='utf-8'):
     if tag=='ch':
         n,_,title=rest.partition('|');cur={'n':int(n),'title':title,'blocks':[]};chapters.append(cur);continue
     B=cur['blocks']
-    if tag in('##','###','p','q','li'): B.append({'t':{'##':'h2','###':'h3'}.get(tag,tag),'x':inline(rest)})
+    if tag in('##','###','p','q','li','h3x'): B.append({'t':{'##':'h2','###':'h3','h3x':'h3'}.get(tag,tag),'x':inline(rest)})
     elif tag=='n': B.append({'t':'n','x':inline(rest)})
     elif tag=='/n': B.append({'t':'/n'})
     elif tag=='fig': B.append({'t':'fig','id':rest.strip()})
