@@ -92,7 +92,7 @@ button,input{font:inherit;color:inherit}
    <h1>مكتبة التدبر</h1><small>محاضرات ومجالس تدبرية</small>
   </div>
   <nav class="nav" id="nav" aria-label="الكتب"></nav>
-  <div class="sfoot"><button class="pill" id="themeBtn"><svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg><span id="themeTxt"></span></button></div>
+  <div class="adminbar adm-only">وضع المالك · للرجوع لوضع القارئ افتح ‎#reader</div><div class="sfoot"><button class="pill" id="themeBtn"><svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg><span id="themeTxt"></span></button></div>
  </aside>
  <div class="scrim" id="scrim"></div>
  <button class="menu" id="menu" aria-label="الفهرس"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -247,8 +247,8 @@ button,input{font:inherit;color:inherit}
 .pg .no{position:absolute;bottom:10px;left:12px;font-size:12px;padding:2px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:.3s}
 .pg:hover .no{opacity:1}
 :root.dark.night .pg img,:root.dark.night .spread img,:root.dark.night .th img{filter:invert(1) contrast(.82) brightness(1.15)}
-.bookmode{height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;gap:0;padding:18px 70px 70px;position:relative;perspective:2000px}
-.spread{display:flex;gap:0;height:100%;max-width:100%;filter:drop-shadow(0 26px 40px rgba(0,0,0,.4))}
+.bookmode{height:calc(100vh - 62px);display:flex;overflow:auto;gap:0;padding:18px 70px 70px;position:relative;perspective:2000px}
+.spread{display:flex;gap:0;height:calc(100% * var(--z,1));flex-shrink:0;margin:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.4))}
 .spread .leaf2{height:100%;aspect-ratio:944/1340;background:var(--bg2);position:relative;cursor:zoom-in}
 .spread .leaf2:first-child{border-radius:3px 0 0 3px}
 .spread .leaf2:last-child{border-radius:0 3px 3px 0}
@@ -313,6 +313,59 @@ button,input{font:inherit;color:inherit}
 .range span{font:600 15px var(--ui);color:var(--soft);min-width:44px;text-align:center}
 </style>
 
+
+<style>
+/* text reader */
+:root{--vcol:#1F4389;--vshine:#D4A23A;--g1:rgba(222,176,64,.75);--g2:rgba(222,176,64,.32)}
+:root.dark{--vcol:#DCE6FA;--vshine:#FFE08A;--g1:rgba(255,206,96,.8);--g2:rgba(255,196,70,.38)}
+.book-text{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,50px) max(5vw,20px) 140px;font:calc(var(--fs)*var(--fk))/var(--lh) var(--read);--u:calc(var(--fs) * 0.8 / 40)}
+.book-text p{margin-bottom:12px}
+.book-text h2{font:600 calc(var(--fs)*1.12)/1.7 var(--head);color:var(--title);background:var(--band);border-inline-start:5px solid var(--lapis);padding:10px 18px;margin:36px 0 16px;border-radius:6px;display:flex;align-items:center;gap:12px}
+.book-text h2::before{content:"";width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--accent);transform:rotate(45deg);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.book-text h3{font:600 calc(var(--fs)*1.04)/1.7 var(--head);color:var(--sub);margin:26px 0 8px}
+.book-text .q{border-inline-start:3px solid #C9A24B;padding:6px 18px;margin:14px 0;background:color-mix(in srgb,#C9A24B 7%,transparent);border-radius:0 8px 8px 0}
+.book-text .li{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-weight:700;color:var(--title);padding:10px 18px;margin:8px 0;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.book-text b.rf{font-weight:700;color:var(--ink)}
+.bnote{margin:26px 0;padding:18px 22px 8px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--baby) 16%,transparent),color-mix(in srgb,#C9A24B 8%,transparent));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);position:relative;overflow:hidden}
+.bnote h4{font:600 calc(var(--fs)*1.05)/1.6 var(--head);color:var(--title);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.bnote h4 svg{flex-shrink:0;animation:spin 14s linear infinite}
+.pgm{display:block;text-align:center;margin:26px 0 18px;font:12px var(--ui);color:var(--mute);position:relative}
+.pgm::before,.pgm::after{content:"";position:absolute;top:50%;width:calc(50% - 40px);height:1px;background:linear-gradient(90deg,transparent,var(--line2))}
+.pgm::before{right:0;transform:scaleX(-1)}.pgm::after{left:0}
+.endmark{display:flex;justify-content:center;margin:40px 0 10px}
+.cht{text-align:center;margin-bottom:26px;display:flex;flex-direction:column;align-items:center}
+.cht .a{font:700 calc(var(--fs)*2.3)/1.55 var(--ruqaa);color:var(--title)}
+.cht .b{font:500 calc(var(--fs)*1.15)/1.6 var(--head);color:var(--sub)}
+.cht .c{font:600 calc(var(--fs)*1.45)/1.6 var(--head);color:var(--title);margin-top:2px}
+.cht hr{border:0;height:2px;width:70%;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--baby),#C9A24B,var(--baby),transparent)}
+/* verses: original glyphs from the book pages, glowing gold */
+.vs{position:relative;display:inline;filter:drop-shadow(0 0 1.5px var(--g1)) drop-shadow(0 0 9px var(--g2));white-space:normal}
+.vw{display:inline-block;width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));vertical-align:middle;margin-block:calc(var(--h) * var(--u) * -0.2);
+ background:linear-gradient(100deg,var(--vcol) 0 44%,var(--vshine) 50%,var(--vcol) 56% 100%);background-size:260vw 100%;background-attachment:fixed;animation:shine 7s linear infinite;
+ -webkit-mask-image:var(--img);mask-image:var(--img);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-size:calc(var(--sw) * var(--u)) calc(var(--sh) * var(--u));mask-size:calc(var(--sw) * var(--u)) calc(var(--sh) * var(--u));
+ -webkit-mask-position:calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1);mask-position:calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1)}
+.vgap{display:inline-block;width:.32em}
+@keyframes shine{from{background-position:130vw 0}to{background-position:-130vw 0}}
+.spk{position:absolute;width:9px;height:9px;pointer-events:none;background:radial-gradient(circle,#FFF6D0 0 18%,transparent 20%),conic-gradient(from 45deg,transparent 0 10%,#FFD86B 12% 13%,transparent 15% 35%,#FFD86B 37% 38%,transparent 40% 60%,#FFD86B 62% 63%,transparent 65% 85%,#FFD86B 87% 88%,transparent 90%);border-radius:50%;filter:drop-shadow(0 0 3px #FFC94A);animation:spark 3.2s ease-in-out infinite;opacity:0}
+@keyframes spark{0%{opacity:0;transform:translateY(4px) scale(.3) rotate(0)}35%{opacity:1;transform:translateY(-4px) scale(1) rotate(45deg)}70%{opacity:.6}100%{opacity:0;transform:translateY(-14px) scale(.4) rotate(90deg)}}
+/* animated arrow */
+.book-text .arw{margin-inline:4px}
+/* figures */
+.fig{margin:22px auto 26px;max-width:560px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0E1A3C,#1B3A5C);box-shadow:0 18px 40px -20px rgba(0,0,0,.5);aspect-ratio:560/220}
+.fig svg{display:block;width:100%;height:100%}
+.bucket{animation:dip 6s ease-in-out infinite}
+@keyframes dip{0%,100%{transform:translateY(0)}50%{transform:translateY(62px)}}
+.rope{animation:rope 6s ease-in-out infinite;transform-origin:top;transform-box:fill-box}
+@keyframes rope{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.9)}}
+.ship{animation:sail 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes sail{0%,100%{transform:translate(-30px,0) rotate(-2deg)}50%{transform:translate(30px,-4px) rotate(2deg)}}
+.wv{animation:wv 4s linear infinite}@keyframes wv{to{transform:translateX(-80px)}}
+.ray{animation:beam 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.chnav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap}
+.adminbar{margin:8px 16px 0;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,#C9A24B 18%,transparent);color:var(--title);font-size:12px;text-align:center}
+.adm-only{display:none}:root.admin .adm-only{display:revert}
+</style>
 <div class="drawer" id="drawer" role="dialog" aria-label="كل الصفحات"><div class="in"><div class="hd"><h4>كل الصفحات</h4><button class="rbtn" id="drawerX" aria-label="إغلاق">✕</button></div><div class="thumbs" id="drawerT"></div></div></div>
 
 <script>
@@ -322,7 +375,7 @@ const SERIES={tad:'سلسلة محاضرات تدبرية',baq:'سلسلة مج�
 const BOOKS=[
 {id:'adam',series:'tad',c:'linear-gradient(160deg,#22466C,#2D5A4E)',title:'صبغة الله',sub:'قصة آدم عليه السلام',meta:'ثلاث محاضرات',meta2:'في التدبر والعبرة والبناء الإيماني',pages:45,off:3,
  about:['تأخذنا هذه الصفحات في رحلة تدبرية مع قصة آدم عليه السلام، من معاني الاستخلاف والتكريم وتعليم الأسماء، إلى العهد والتكليف وموقف إبليس، وصولًا إلى مشاهد الغواية والتوبة والهبوط.','يجمع الكتيّب ثلاث محاضرات تتناول القصة في سياقاتها القرآنية المختلفة، وتبرز الدروس الإيمانية والتربوية والسلوكية المستفادة منها.'],
- toc:[{n:'المحاضرة الأولى',t:'المدخل والمنهج التدبري في قصص الأنبياء',p:1},{n:'المحاضرة الثانية',t:'منهج إبليس في الغواية والتوكل على الله',p:16},{n:'المحاضرة الثالثة',t:'مراحل الخلق والمشاهد الستة في قصة آدم',p:29}],text:true},
+ text:'books/adam/text.json',toc:[{n:'المحاضرة الأولى',t:'المدخل والمنهج التدبري في قصص الأنبياء',p:1,ch:1},{n:'المحاضرة الثانية',t:'منهج إبليس في الغواية والتوكل على الله',p:16},{n:'المحاضرة الثالثة',t:'مراحل الخلق والمشاهد الستة في قصة آدم',p:29}]},
 {id:'israel',series:'baq',c:'linear-gradient(160deg,#5C4A6E,#2E7FA0)',title:'بني إسرائيل',sub:'ومبررات عزلهم عن القوامة والخلافة',meta:'مدارسة تدبرية في الآيات (٤٠ – ٥٩)',meta2:'',pages:35,off:3,
  about:['يتناول هذا الكتيّب مدارسة تدبرية وتربوية لآيات بني إسرائيل في سورة البقرة، ويكشف عن السنن الإلهية في الاستخلاف ومبررات عزل بني إسرائيل عن القوامة والخلافة.','يجمع الكتيّب بين الفوائد التربوية والمنهجية في الوفاء بالعهد والرهبة لله والخشوع ومجاهدة النفس، وبين استعراض النعم التي أنعم الله بها على بني إسرائيل مع موسى عليه السلام وما قابلوها به من جحود وتبديل.'],
  toc:[{n:'أولًا: فوائد تربوية ومنهجية من المقطع السابق',t:'مقاصد الاستخلاف، الوفاء بالعهد، التحذير من كفران العلم والاتجار بالدين، مثلث الصبر والصلاة والزكاة، ومسالك تزكية النفس (الآيات ٤٠ – ٤٨)',p:1},{n:'ثالثًا: أحوال بني إسرائيل مع موسى عليه السلام',t:'تفصيل النعم الإلهية من النجاة من آل فرعون وفرق البحر إلى دخول القرية، وما قابلوها به من جحود وتبديل (الآيات ٤٩ – ٧٤)',p:20},{n:'ختام المحاضرة',t:'دعاء وابتهال إلى الله تعالى بالثبات على الشكر والوفاء بالعهد والسلامة من مسالك الظالمين',p:30}]}];
@@ -365,28 +418,32 @@ const $=id=>document.getElementById(id),view=$('view'),app=$('app'),root=documen
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const norm=s=>s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآء]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const cnt=b=>b.pages-b.off-2;
+const secLink=(b,t)=>t.ch&&b.text?`${b.id}-c${t.ch}`:`${b.id}-p${t.p+b.off}`,startOf=b=>secLink(b,b.toc[0]);
 const progOf=b=>+store.get('prog-'+b.id)||0, pct=b=>Math.round(progOf(b)/b.pages*100);
 const secOf=(b,n)=>{let s=null;for(const t of b.toc)if(n>=t.p+b.off)s=t;return s};
 const pageLabel=(b,n)=>n===1?'الغلاف':n===2?'صفحة العنوان':n===3?'المحتويات':n===b.pages-1?'الخاتمة':n===b.pages?'عن الكتيّب':'صفحة '+ar(n-b.off);
+if(location.hash==='#admin'){store.set('admin','1');history.replaceState(null,'','#home')}
+if(location.hash==='#reader'){store.set('admin','0');history.replaceState(null,'','#home')}
+root.classList.toggle('admin',store.get('admin')==='1');
 let state={filter:'all',layout:store.get('layout')||'shelf',q:''};
 
 /* ===== sidebar ===== */
 function nav(bid,n){
  const groups=Object.keys(SERIES).filter(s=>BOOKS.some(b=>b.series===s));
  $('nav').innerHTML=groups.map(s=>`<div class="ghead">${SERIES[s]}</div>`+BOOKS.filter(b=>b.series===s).map(b=>`<button class="bk${b.id===bid?' on':''}" data-go="${b.id}" style="--c:${b.c}"><i></i><span><b>${b.title}</b><small>${b.sub}</small></span></button>`+
-  (b.id===bid?b.toc.map(t=>{const on=n&&secOf(b,n)===t;return `<button class="ch${on?' on':''}" data-go="${b.id}-p${t.p+b.off}">${t.n}<em>ص ${ar(t.p)}</em></button>`}).join('')+`<button class="ch" data-pages="${b.id}">كل الصفحات<em>${ar(b.pages)}</em></button>`:'')).join('')).join('');
+  (b.id===bid?b.toc.map(t=>{const on=n&&secOf(b,n)===t;return `<button class="ch${on?' on':''}" data-go="${secLink(b,t)}">${t.n}<em>ص ${ar(t.p)}</em></button>`}).join('')+`<button class="ch" data-go="${b.id}-p1">عرض الصفحات الأصلية<em>${ar(cnt(b))}</em></button>`:'')).join('')).join('');
 }
 
 /* ===== home ===== */
 const EMB=`<svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><g class="rot" fill="none" stroke="var(--accent)" stroke-opacity=".75"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="40" stroke-opacity=".3"/></g><circle cx="50" cy="50" r="15" fill="none" stroke="var(--baby)" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="var(--accent)" class="tw"/></svg>`;
 const coverHTML=b=>`<div class="cover">${coverSVG(b)}<div class="ctext"><small>${SERIES[b.series]}</small><b>${b.title}</b><span>${b.sub}</span></div></div>`;
 function home(){
- const last=BOOKS.find(b=>b.id===store.get('last')),lp=last&&progOf(last);
+ const last=BOOKS.find(b=>b.id===store.get('last')),lp=last&&progOf(last),lh=last&&store.get('lh-'+last.id);
  const totalP=BOOKS.reduce((a,b)=>a+cnt(b),0),nS=new Set(BOOKS.map(b=>b.series)).size;
  view.innerHTML=`<section class="hero">${EMB}<h2>كتب تُقرأ بالقلب قبل العين</h2><p>محاضرات ومجالس تدبرية في قصص القرآن، بخط واضح وتصميم يريح العين ليلًا ونهارًا.</p>
  <div class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث في المكتبة: كتاب، محاضرة، موضوع…" value="${state.q}" aria-label="بحث"></div>
  <div class="stats"><span><b>${ar(BOOKS.length)}</b>كتب</span><span><b>${ar(nS)}</b>سلاسل</span><span><b>${ar(totalP)}</b>صفحة</span></div></section>
- <div class="wrap">${last&&lp?`<div class="cont" data-go="${last.id}-p${lp}"><img src="${thumb(last,lp)}" alt=""><div class="tx"><small>كمّل القراءة</small><b>${last.title}</b><span>${pageLabel(last,lp)} من ${ar(cnt(last))}${secOf(last,lp)?' · '+secOf(last,lp).n:''}</span><div class="bar"><i style="width:${pct(last)}%"></i></div></div><span class="silver" style="pointer-events:none">كمّل</span></div>`:''}
+ <div class="wrap">${last&&(lp||lh)?`<div class="cont" data-go="${lh||last.id+'-p'+lp}"><img src="${thumb(last,lp||4)}" alt=""><div class="tx"><small>كمّل القراءة</small><b>${last.title}</b><span>${store.get('ll-'+last.id)||pageLabel(last,lp)}</span><div class="bar"><i style="width:${pct(last)}%"></i></div></div><span class="silver" style="pointer-events:none">كمّل</span></div>`:''}
  <div class="tools"><div class="chips" id="chips">${[['all','الكل'],...Object.entries(SERIES)].map(([k,v])=>`<button class="chip${state.filter===k?' on':''}" data-f="${k}">${v}</button>`).join('')}</div>
  <div class="seg" role="group" aria-label="طريقة العرض"><button data-l="shelf" class="${state.layout==='shelf'?'on':''}">رفوف</button><button data-l="list" class="${state.layout==='list'?'on':''}">قائمة</button></div></div>
  <div id="lib"></div></div><div class="foot">مكتبة التدبر · كل الصفحات معروضة من ملفات الكتب الأصلية كما هي</div>`;
@@ -402,7 +459,7 @@ function lib(){
  if(!list.length){$('lib').innerHTML=`<div class="empty">مفيش كتاب بالاسم ده لسه</div>`;return}
  if(state.layout==='list'){$('lib').innerHTML=`<div class="list">${list.map(b=>`<button class="row" data-go="${b.id}"><span class="mini">${coverSVG(b)}</span><span><b>${b.title}</b><span>${b.sub} · ${SERIES[b.series]}</span>${pct(b)?`<span class="bar" style="display:block;max-width:260px"><i style="width:${pct(b)}%"></i></span>`:''}</span><em>${ar(cnt(b))} صفحة<br>${ar(b.toc.length)} أقسام</em></button>`).join('')}</div>`;return}
  const groups=[...new Set(list.map(b=>b.series))];
- $('lib').innerHTML=groups.map(s=>{const bs=list.filter(b=>b.series===s);return `<section class="series"><h3>${SERIES[s]}<small>${ar(bs.length)} ${bs.length>1?'كتب':'كتاب'}</small></h3><div class="shelf">${bs.map(b=>`<button class="book" data-go="${b.id}">${coverHTML(b)}<span class="binfo"><b>${b.title}</b><span>${b.meta}</span>${pct(b)?`<span class="bar"><i style="width:${pct(b)}%"></i></span>`:''}</span></button>`).join('')}${!q&&s===groups.at(-1)?`<div class="soon"><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>مكان الكتاب الجاي</div></div>`:''}</div><div class="board"></div></section>`}).join('');
+ $('lib').innerHTML=groups.map(s=>{const bs=list.filter(b=>b.series===s);return `<section class="series"><h3>${SERIES[s]}<small>${ar(bs.length)} ${bs.length>1?'كتب':'كتاب'}</small></h3><div class="shelf">${bs.map(b=>`<button class="book" data-go="${b.id}">${coverHTML(b)}<span class="binfo"><b>${b.title}</b><span>${b.meta}</span>${pct(b)?`<span class="bar"><i style="width:${pct(b)}%"></i></span>`:''}</span></button>`).join('')}${!q&&s===groups.at(-1)?`<div class="soon adm-only"><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>مكان الكتاب الجاي</div></div>`:''}</div><div class="board"></div></section>`}).join('');
 }
 
 /* ===== book page ===== */
@@ -410,14 +467,14 @@ function book(b){
  const lp=progOf(b);
  view.innerHTML=`<div class="wrap"><section class="bhead">${coverHTML(b)}<div><div class="series">${SERIES[b.series]}</div><h2>${b.title}</h2><h3>${b.sub}</h3>${b.meta?`<p><b>${b.meta}</b>${b.meta2?' · '+b.meta2:''}</p>`:''}${b.about.map(p=>`<p>${p}</p>`).join('')}
  <div class="facts"><span>${ar(cnt(b))} صفحة</span><span>${ar(b.toc.length)} أقسام</span>${lp?`<span>وصلت ${pageLabel(b,lp)}</span>`:''}</div>
- <div class="acts"><button class="silver" data-go="${b.id}-p${lp||1}">${lp?'كمّل القراءة':'ابدأ القراءة'}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>${lp?`<button class="ghost" data-go="${b.id}-p1">من الأول</button>`:''}${b.text?`<button class="ghost" data-go="${b.id}-text">معاينة القراءة النصية</button>`:''}</div></div></section>
- <h4 class="secT">محتويات الكتيّب</h4>${b.toc.map((t,i)=>`<button class="lec" data-go="${b.id}-p${t.p+b.off}"><span class="n">${ar(i+1)}</span><span><b>${t.n}</b><span class="t">${t.t}</span></span><em>الصفحة: ${ar(t.p)}</em></button>`).join('')}
- ${b.id==='adam'?showcase():''}
+ <div class="acts">${(()=>{const lh=store.get('lh-'+b.id);return lh?`<button class="silver" data-go="${lh}">كمّل القراءة<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ghost" data-go="${startOf(b)}">من الأول</button>`:`<button class="silver" data-go="${startOf(b)}">ابدأ القراءة<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>`})()}<button class="ghost" data-go="${b.id}-p${lp||1}" title="قراءة الكتاب بشكل صفحاته الأصلية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>عرض الصفحات</button></div></div></section>
+ <h4 class="secT">محتويات الكتيّب</h4>${b.toc.map((t,i)=>`<button class="lec" data-go="${secLink(b,t)}"><span class="n">${ar(i+1)}</span><span><b>${t.n}</b><span class="t">${t.t}</span></span><em>الصفحة: ${ar(t.p)}</em></button>`).join('')}
+ ${b.id==='adam'?`<div class="adm-only">${showcase()}</div>`:''}
  <h4 class="secT">كل الصفحات</h4><div class="thumbs">${thumbs(b,lp)}</div></div>`;
  if(b.id==='adam')bindScenes();
 }
 const thumbs=(b,cur)=>Array.from({length:b.pages},(_,i)=>i+1).map(n=>`<button class="th${n===cur?' cur':''}" data-go="${b.id}-p${n}"><img loading="lazy" src="${thumb(b,n)}" alt="${pageLabel(b,n)}">${pageLabel(b,n)}</button>`).join('');
-const showcase=()=>`<h4 class="secT">رسومات متحركة داخل الكتاب</h4><p class="lead">نماذج لرسومات توضيحية تتحط جوّه المحاضرات نفسها، بكلمات الكتاب.</p><div class="panels">
+const showcase=()=>`<h4 class="secT">للمراجعة: رسومات المحاضرة الثالثة</h4><p class="lead">تظهر لك أنت بس (وضع المالك). هتتحط جوّه المحاضرة الثالثة في مكانها.</p><div class="panels">
  <div class="panel"><h5>مراحل خلق آدم عليه السلام</h5><div class="clay"><div><span class="blob"></span>طين لازب</div><div><span class="blob"></span>حمأ مسنون</div><div><span class="blob"></span>صلصال</div><div><span class="blob"></span>صلصال كالفخار</div></div><div class="sweep"></div><p class="note">من المحاضرة الثالثة</p></div>
  <div class="panel"><h5>مشاهد قصة آدم الستة الكبرى</h5><div class="scenes" id="scenes">${SCENES.map((s,i)=>`<button class="sc${i?'':' on'}" data-i="${i}"><i>${ar(i+1)}</i><span>${s}</span></button>`).join('')}</div><div class="scbig" id="scbig">${SCENES[0]}</div><p class="note">اضغط على أي مشهد · بيلفّ لوحده كل ٤ ثواني</p></div></div>`;
 let scT=null;
@@ -433,7 +490,7 @@ function reader(b,n){
  view.innerHTML=`<div class="rbar"><button class="rbtn" data-go="${b.id}" aria-label="صفحة الكتاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
  <div class="t"><b>${b.title}</b><small id="where"></small></div>
  <div class="seg" role="group" aria-label="وضع القراءة"><button data-m="scroll" class="${mode==='scroll'?'on':''}">تمرير</button><button data-m="book" class="${mode==='book'?'on':''}">كتاب</button></div>
- <button class="rbtn hide-s" id="zo" aria-label="تصغير">−</button><button class="rbtn hide-s" id="zi" aria-label="تكبير">+</button>
+ <button class="rbtn" id="zo" aria-label="تصغير">−</button><span id="zv" class="hide-s" style="font:600 13px var(--ui);color:var(--mute);min-width:40px;text-align:center"></span><button class="rbtn" id="zi" aria-label="تكبير">+</button>
  <button class="rbtn" id="nightB" aria-label="ورق ليلي" title="ورق ليلي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="hide-s">ورق ليلي</span></button>
  <button class="rbtn" id="gridB" aria-label="كل الصفحات"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="7"/><rect x="14" y="4" width="6" height="7"/><rect x="4" y="14" width="6" height="7"/><rect x="14" y="14" width="6" height="7"/></svg></button>
  <button class="rbtn hide-s" id="focusB" aria-label="وضع التركيز" title="وضع التركيز"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -446,10 +503,10 @@ function reader(b,n){
  $('focusB').onclick=()=>{app.classList.toggle('focus');$('focusB').classList.toggle('on',app.classList.contains('focus'));if(R.mode==='book')build()};
  $('focusB').classList.toggle('on',app.classList.contains('focus'));
  $('pgR').oninput=e=>go(+e.target.value,true);
- syncNight();build();
+ syncNight();build();$('zv').textContent=Math.round(z*100)+'%';
 }
 function syncNight(){const b=$('nightB');if(b)b.classList.toggle('on',root.classList.contains('dark')&&root.classList.contains('night'))}
-function zoom(d){const z=Math.max(.6,Math.min(2,(+getComputedStyle(root).getPropertyValue('--z')||1)+d));root.style.setProperty('--z',z);store.set('zoom',z);if(R.mode==='scroll')go(R.n,true)}
+function zoom(d){const cur=parseFloat(root.style.getPropertyValue('--z'))||1,z=Math.round(Math.max(.6,Math.min(2.4,cur+d))*100)/100;root.style.setProperty('--z',z);store.set('zoom',z);if(R.mode==='scroll')go(R.n,true);else draw(0);const t=$('zv');if(t)t.textContent=Math.round(z*100)+'%'}
 function build(){
  const {b}=R,st=$('stage');if(io)io.disconnect();
  if(R.mode==='scroll'){
@@ -464,7 +521,7 @@ function build(){
   draw(0);
  }
 }
-const two=()=>{const bm=$('bm');if(!bm)return false;const h=bm.clientHeight-88,w=h*944/1340;return bm.clientWidth-140>=w*2};
+const two=()=>{const bm=$('bm');if(!bm)return false;const z=parseFloat(root.style.getPropertyValue('--z'))||1,h=(bm.clientHeight-88)*z,w=h*944/1340;return bm.clientWidth-140>=w*2};
 function spreadStart(n){return two()?(n===1?1:(n%2===0?n:n-1)):n}
 function draw(dir){
  const {b}=R,sp=$('spread');if(!sp)return;const t=two(),s=t?spreadStart(R.n):R.n;
@@ -482,8 +539,8 @@ function step(d){const {b}=R;if(R.mode==='scroll'){go(Math.max(1,Math.min(b.page
  if(n<1||n>b.pages)return;R.n=n;draw(d)}
 function go(n,instant){R.n=n;if(R.mode==='scroll'){const el=$('pg'+n);if(el){const y=el.getBoundingClientRect().top+scrollY-76;scrollTo({top:y,behavior:instant?'auto':'smooth'})}mark(n)}else draw(n>R.n?1:-1)}
 function mark(n){
- const {b}=R;R.n=n;store.set('prog-'+b.id,n);store.set('last',b.id);
- const sec=secOf(b,n);$('where').textContent=pageLabel(b,n)+(n>b.off&&n<b.pages-1?' من '+ar(cnt(b)):'')+(sec?' · '+sec.n:'');
+ const {b}=R;R.n=n;const sec=secOf(b,n);store.set('prog-'+b.id,n);store.set('last',b.id);store.set('lh-'+b.id,b.id+'-p'+n);store.set('ll-'+b.id,pageLabel(b,n)+(sec?' · '+sec.n:''));
+ $('where').textContent=pageLabel(b,n)+(n>b.off&&n<b.pages-1?' من '+ar(cnt(b)):'')+(sec?' · '+sec.n:'');
  $('pgL').textContent=pageLabel(b,n).replace('صفحة ','');$('pgR').value=n;$('prog').style.width=(n/b.pages*100)+'%';
  history.replaceState(null,'','#'+b.id+'-p'+n);
  document.querySelectorAll('.ch[data-go]').forEach(c=>{const m=c.dataset.go.match(/-p(\d+)$/);c.classList.toggle('on',!!m&&sec&&+m[1]===sec.p+b.off)});
@@ -519,15 +576,85 @@ function textPreview(b){
 }
 document.addEventListener('click',()=>{const s=$('sets');if(s&&s.classList.contains('on'))s.classList.remove('on')});
 
+
+/* ===== text reader: real text, verses = original glyphs from the pages (gold glow + sparkles) ===== */
+const TXT={};
+async function loadText(b){if(!TXT[b.id]){const r=await fetch(b.text);if(!r.ok)throw new Error('text');TXT[b.id]=await r.json()}return TXT[b.id]}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></svg>';
+function verseHTML(id,T,b){const v=T.verses[id];return `<span class="vs" data-n="${v.s.length}" style="--y:${v.y};--h:${v.h};--sw:${v.sw};--sh:${v.sh};--img:url(books/${b.id}/v/${pad(v.p)}.webp)">`+v.s.map(([a,z,k])=>`<i class="vw" style="--x:${a};--w:${z-a+1}"></i>${k?'<wbr>':''}`).join('')+'</span>'}
+function inl(x,T,b){let o='',prevV=false;for(const t of x){const isV=typeof t==='object'&&t.v;if(isV&&prevV)o+='<wbr><i class="vgap"></i>';o+=typeof t==='string'?esc(t):t.v?verseHTML(t.v,T,b):t.a?ARW:t.b?`<b class="rf">${esc(t.b)}</b>`:'';prevV=isV}return o}
+const FIG={
+garden:`<div class="fig" aria-hidden="true"><svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="fg1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E9F7C9"/><stop offset=".55" stop-color="#7CC49A" stop-opacity=".6"/><stop offset="1" stop-color="#2E7A5E" stop-opacity="0"/></radialGradient><linearGradient id="fg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8EC5EE" stop-opacity="0"/><stop offset=".5" stop-color="#BFE6F2"/><stop offset="1" stop-color="#8EC5EE" stop-opacity="0"/></linearGradient></defs>
+<g fill="#fff">${Array.from({length:22},(_,i)=>`<circle class="tw" cx="${(i*97)%550+5}" cy="${(i*37)%90+8}" r="${i%3?1:1.5}" style="animation-delay:${(i%6)*.5}s"/>`).join('')}</g>
+<path d="M150 220V110Q150 30 280 24Q410 30 410 110V220" fill="none" stroke="#DCC59A" stroke-opacity=".5" stroke-width="2"/>
+<circle class="glow" cx="280" cy="105" r="70" fill="url(#fg1)"/>
+<path d="M276 190Q278 150 270 132M280 190Q282 146 292 126" stroke="#3B2A1E" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g fill="#5FB083">${[[252,110,26],[280,88,32],[310,108,26],[264,134,22],[298,134,22]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+<g fill="#C9EBC0">${[[262,120],[300,110],[280,96],[312,130]].map(([x,y],i)=>`<ellipse class="leaf" cx="${x}" cy="${y}" rx="3.5" ry="1.8" style="animation-delay:${i*1.6}s"/>`).join('')}</g>
+<path d="M0 190Q140 176 280 190T560 186V220H0Z" fill="#1F4A3E"/><path d="M0 204Q150 192 300 205T560 200" stroke="url(#fg2)" stroke-width="3" fill="none" class="beam"/></svg></div>`,
+light:`<div class="fig" aria-hidden="true"><svg viewBox="0 0 560 220"><defs><radialGradient id="fl1" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+<circle class="glow" cx="280" cy="140" r="120" fill="url(#fl1)" opacity=".5"/>
+<g stroke="#FFE39A" stroke-width="2" stroke-linecap="round">${Array.from({length:9},(_,i)=>{const a=(-160+i*17.5)*Math.PI/180;return `<line class="ray" style="animation-delay:${i*.3}s" x1="${280+Math.cos(a)*40}" y1="${150+Math.sin(a)*40}" x2="${280+Math.cos(a)*(80+(i%2)*25)}" y2="${150+Math.sin(a)*(80+(i%2)*25)}"/>`}).join('')}</g>
+<path d="M190 170Q235 150 280 168Q325 150 370 170V190Q325 172 280 190Q235 172 190 190Z" fill="#F4EBD3"/><path d="M280 168V190" stroke="#C9A24B" stroke-width="2"/>
+<g fill="none" stroke="#C9A24B" stroke-opacity=".6">${[0,1,2].map(i=>`<path d="M${205+i*3} ${172+i*5}Q240 ${160+i*5} 270 ${172+i*5}M${290} ${172+i*5}Q320 ${160+i*5} ${355-i*3} ${172+i*5}"/>`).join('')}</g>
+<g fill="#FFE08A">${Array.from({length:14},(_,i)=>`<circle class="tw" cx="${150+(i*61)%260}" cy="${30+(i*29)%90}" r="${i%2?1.3:2}" style="animation-delay:${(i%5)*.6}s"/>`).join('')}</g></svg></div>`,
+well:`<div class="fig" aria-hidden="true"><svg viewBox="0 0 560 220"><g fill="#fff">${Array.from({length:18},(_,i)=>`<circle class="tw" cx="${(i*89)%550+5}" cy="${(i*31)%70+8}" r="1.2" style="animation-delay:${(i%6)*.5}s"/>`).join('')}</g>
+<path d="M232 40H328" stroke="#8E6E4A" stroke-width="8" stroke-linecap="round"/><path d="M240 40V150M320 40V150" stroke="#6B5236" stroke-width="7"/>
+<rect class="rope" x="279" y="44" width="2" height="30" fill="#D9C39A"/>
+<g class="bucket"><path d="M268 74H292L289 96H271Z" fill="#B88A4E"/><path d="M268 74Q280 64 292 74" fill="none" stroke="#D9C39A" stroke-width="2"/></g>
+<rect x="222" y="150" width="116" height="50" rx="4" fill="#5C6B8A"/><ellipse cx="280" cy="150" rx="58" ry="12" fill="#0B1226"/><ellipse cx="280" cy="150" rx="58" ry="12" fill="none" stroke="#8EA0C2" stroke-width="3"/>
+<g stroke="#3E4C6B" stroke-width="2">${[0,1,2].map(i=>`<path d="M222 ${165+i*12}H338"/>`).join('')}</g><path d="M0 200H560V220H0Z" fill="#163A31"/></svg></div>`,
+ship:`<div class="fig" aria-hidden="true"><svg viewBox="0 0 560 220"><g fill="#fff">${Array.from({length:20},(_,i)=>`<circle class="tw" cx="${(i*83)%550+5}" cy="${(i*27)%80+8}" r="1.2" style="animation-delay:${(i%6)*.5}s"/>`).join('')}</g>
+<path d="M430 40a26 26 0 1 0 22 40a20 20 0 1 1-22-40z" fill="#FFE39A" class="glow"/>
+<g class="ship"><path d="M240 150H330L314 172H256Z" fill="#B88A4E"/><path d="M284 64V150" stroke="#E8D7AE" stroke-width="3"/><path d="M287 70Q330 100 312 142H287Z" fill="#F4EBD3"/><path d="M281 80Q250 110 262 142H281Z" fill="#DCE6FA"/></g>
+<g class="wv" fill="#2E7FA0"><path d="M0 172Q20 160 40 172T80 172T120 172T160 172T200 172T240 172T280 172T320 172T360 172T400 172T440 172T480 172T520 172T560 172T600 172T640 172V220H0Z"/></g>
+<g class="wv" fill="#1D5A7A" style="animation-duration:6s"><path d="M0 188Q20 178 40 188T80 188T120 188T160 188T200 188T240 188T280 188T320 188T360 188T400 188T440 188T480 188T520 188T560 188T600 188T640 188V220H0Z"/></g></svg></div>`};
+async function textReader(b,c,pgTo){
+ R=null;if(io)io.disconnect();
+ const t=b.toc.find(x=>x.ch===c)||b.toc[0];
+ view.innerHTML=`<div class="rbar"><button class="rbtn" data-go="${b.id}" aria-label="صفحة الكتاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><div class="t"><b>${b.title}</b><small id="where">${t.n}</small></div>
+ <button class="rbtn on" id="aa" aria-expanded="false" aria-label="الخط والحجم"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>الخط</button>
+ <button class="rbtn" data-go="${b.id}-p${t.p+b.off}" title="نفس الجزء بشكل صفحات الكتاب"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="hide-s">الصفحات</span></button>
+ <div class="sets" id="sets"><h6>نوع الخط</h6><div class="fonts">${FONTS.map(f=>`<button class="fbtn" data-f="${f.id}"><span style="font-family:${f.f}">${f.name}</span><small>${f.tag?`<b>${f.tag}</b>`:''}${f.note}</small></button>`).join('')}</div><h6>حجم الخط</h6><div class="range"><span>أ</span><input type="range" id="fsR" min="18" max="36" step="1" aria-label="حجم الخط"><span id="fsVal"></span></div></div>
+ <span class="prog" id="prog"></span></div><article class="book-text" id="bt"><div class="empty">جاري فتح الكتاب…</div></article>`;
+ const sets=$('sets');$('aa').onclick=e=>{e.stopPropagation();const on=sets.classList.toggle('on');$('aa').setAttribute('aria-expanded',on)};
+ sets.onclick=e=>{e.stopPropagation();const f=e.target.closest('.fbtn');if(f)applyFont(f.dataset.f)};
+ $('fsR').oninput=e=>applySize(e.target.value);applyFont(store.get('font'));applySize(store.get('fs')||23);
+ let T;try{T=await loadText(b)}catch(e){$('bt').innerHTML=`<div class="empty">تعذّر فتح النص. <button class="ghost" data-go="${b.id}-p${t.p+b.off}">اقرأها كصفحات</button></div>`;return}
+ const ch=T.chapters.find(x=>x.n===c);if(!ch){location.hash=b.id+'-p'+(t.p+b.off);return}
+ let h=`<header class="cht">${TREE}<div class="a">${b.title}</div><div class="b">${b.sub}</div><div class="c">${ch.title}</div><hr></header>`,first=true;
+ for(const k of ch.blocks){
+  if(k.t==='h2')h+=`<h2>${inl(k.x,T,b)}</h2>`;else if(k.t==='h3')h+=`<h3>${inl(k.x,T,b)}</h3>`;
+  else if(k.t==='p')h+=`<p>${inl(k.x,T,b)}</p>`;else if(k.t==='q')h+=`<p class="q">${inl(k.x,T,b)}</p>`;else if(k.t==='li')h+=`<p class="li">${inl(k.x,T,b)}</p>`;
+  else if(k.t==='n')h+=`<aside class="bnote"><h4>${STAR}${inl(k.x,T,b)}</h4>`;else if(k.t==='/n')h+='</aside>';
+  else if(k.t==='fig')h+=FIG[k.id]||'';
+  else if(k.t==='pg'){h+=first?`<span id="pg${k.n}"></span>`:`<span class="pgm" id="pg${k.n}">صفحة ${ar(k.n)}</span>`;first=false}
+  else if(k.t==='end')h+=`<div class="endmark">${STAR.replace(/18/g,'34')}</div>`;
+ }
+ const i=b.toc.indexOf(t),nx=b.toc[i+1],pv=b.toc[i-1];
+ h+=`<div class="chnav">${pv?`<button class="pill" style="width:auto;padding:0 22px" data-go="${secLink(b,pv)}">→ ${pv.n}</button>`:`<button class="pill" style="width:auto;padding:0 22px" data-go="${b.id}">فهرس الكتاب</button>`}${nx?`<button class="silver" data-go="${secLink(b,nx)}">${nx.n} ←</button>`:''}</div>`;
+ $('bt').innerHTML=h;
+ document.querySelectorAll('#bt .vs').forEach(v=>{if(+v.dataset.n<3)return;for(let j=0;j<3;j++){const s=document.createElement('b');s.className='spk';s.style.right=(8+Math.random()*80)+'%';s.style.top=(-30+Math.random()*60)+'%';s.style.animationDelay=(Math.random()*3.2).toFixed(2)+'s';v.appendChild(s)}});
+ const marks=[...document.querySelectorAll('#bt [id^=pg]')];
+ const onS=()=>{const hh=document.documentElement,pr=$('prog');if(!pr||!$('bt'))return removeEventListener('scroll',onS);pr.style.width=Math.min(100,hh.scrollTop/Math.max(1,hh.scrollHeight-hh.clientHeight)*100)+'%';
+  let cur=marks[0];for(const m of marks)if(m.getBoundingClientRect().top<160)cur=m;const pn=+cur.id.slice(2);
+  store.set('last',b.id);store.set('lh-'+b.id,`${b.id}-c${c}-${pn}`);store.set('ll-'+b.id,`${ch.title} · صفحة ${ar(pn)}`);store.set('prog-'+b.id,pn+b.off);
+  $('where').textContent=`${ch.title} · صفحة ${ar(pn)}`};
+ addEventListener('scroll',onS,{passive:true});
+ if(pgTo){const el=$('pg'+pgTo);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-90)}else scrollTo(0,0);
+ onS();
+}
+
 /* ===== router ===== */
 function route(){
- const r=location.hash.slice(1)||'home',m=r.match(/^([a-z0-9]+)(?:-(p(\d+)|text))?$/),b=m&&BOOKS.find(x=>x.id===m[1]);
+ const r=location.hash.slice(1)||'home',m=r.match(/^([a-z0-9]+)(?:-(p(\d+)|c(\d+)(?:-(\d+))?|text))?$/),b=m&&BOOKS.find(x=>x.id===m[1]);
  $('drawer').classList.remove('on');
  if(b&&m[3]&&R&&R.b===b&&$('stage')){go(Math.max(1,Math.min(b.pages,+m[3])),false);app.classList.remove('open');return}
  R=null;if(io)io.disconnect();
- if(!b){nav();home()}else if(m[3]){nav(b.id,+m[3]);reader(b,Math.max(1,Math.min(b.pages,+m[3])))}else if(m[2]==='text'&&b.text){nav(b.id);textPreview(b)}else{nav(b.id);book(b)}
+ if(!b){nav();home()}else if(m[4]&&b.text){nav(b.id);textReader(b,+m[4],m[5]?+m[5]:0)}else if(m[3]){nav(b.id,+m[3]);reader(b,Math.max(1,Math.min(b.pages,+m[3])))}else if(m[2]==='text'&&b.text){nav(b.id);textPreview(b)}else{nav(b.id);book(b)}
  if(!(b&&m[3]))app.classList.remove('focus');
- app.classList.remove('open');if(!(b&&m[3]))scrollTo(0,0);
+ app.classList.remove('open');if(!(b&&(m[3]||m[4])))scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-pages]');if(p){const b=BOOKS.find(x=>x.id===p.dataset.pages);openDrawer(b);app.classList.remove('open');return}
